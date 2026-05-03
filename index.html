@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数秘辞書 — 鑑定のための手引き</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700;800&family=Noto+Serif+JP:wght@300;400;600&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --bg2: #ede9e1;
+  --surface: #ffffff;
+  --ink: #1a1610;
+  --ink-dim: #6b6358;
+  --ink-faint: #b0a898;
+  --gold: #9a7c3f;
+  --gold-light: #c4a35a;
+  --gold-faint: rgba(154,124,63,0.12);
+  --red: #8b3a2a;
+  --line: rgba(26,22,16,0.1);
+  --shadow: 0 2px 20px rgba(26,22,16,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Serif JP', serif;
+  min-height: 100vh;
+}
+
+/* Grain texture */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:100;
+  opacity:0.4;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--ink);
+  color: #f0ead8;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 32px 20px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #c4a35a;
+  line-height: 1.5;
+}
+
+.sidebar-sub {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.3);
+  margin-top: 6px;
+}
+
+.sidebar-section {
+  padding: 16px 0 8px;
+}
+
+.sidebar-section-label {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.25);
+  padding: 0 20px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  color: rgba(255,255,255,0.55);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+.nav-item.active { background: rgba(196,163,90,0.15); color: #c4a35a; }
+
+.nav-num {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 18px;
+  font-weight: 700;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-label { font-size: 11px; line-height: 1.4; }
+
+/* Main content */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.page {
+  display: none;
+  animation: fadeIn 0.4s ease;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 60px 48px 80px;
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Page header */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.big-number {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.2;
+  flex-shrink: 0;
+}
+
+.header-text h2 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.header-essence {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  font-weight: 300;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold-faint);
+  border-top: 1px solid rgba(154,124,63,0.2);
+}
+
+.section-body {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+
+.section-body p { margin-bottom: 12px; }
+.section-body p:last-child { margin-bottom: 0; }
+
+/* Power tags */
+.power-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  padding: 5px 14px;
+  background: var(--gold-faint);
+  border: 1px solid rgba(154,124,63,0.25);
+  border-radius: 2px;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* Shadow box */
+.shadow-box {
+  background: rgba(139,58,42,0.04);
+  border-left: 2px solid var(--red);
+  padding: 16px 20px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 20px;
+}
+
+.shadow-box p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ink-dim);
+}
+
+/* Questions */
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.question-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+.q-mark {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 18px;
+  color: var(--gold-light);
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.q-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-dim);
+}
+
+/* Aspect differences */
+.aspects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.aspect-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.aspect-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.aspect-body {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink-dim);
+}
+
+/* Home page */
+.home-header {
+  padding: 80px 0 60px;
+  text-align: center;
+}
+
+.home-header h1 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.home-header p {
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 2;
+  letter-spacing: 0.05em;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.home-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.home-card:hover {
+  border-color: rgba(154,124,63,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(26,22,16,0.1);
+}
+
+.home-card-num {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--gold);
+  opacity: 0.4;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.home-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.home-card-sub {
+  font-size: 11px;
+  color: var(--ink-faint);
+  line-height: 1.6;
+}
+
+/* Mobile */
+.mobile-nav-toggle {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: var(--ink);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  font-size: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    left: -220px;
+    top: 0;
+    height: 100vh;
+    z-index: 150;
+    transition: left 0.3s ease;
+  }
+  .sidebar.open { left: 0; }
+  .mobile-nav-toggle { display: flex; }
+  .page { padding: 40px 24px 80px; }
+  .big-number { font-size: 64px; }
+  .aspects { grid-template-columns: 1fr; }
+  .home-grid { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">数秘辞書</div>
+    <div class="sidebar-sub">鑑定のための手引き</div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Overview</div>
+    <button class="nav-item active" onclick="showPage('home')">
+      <span class="nav-num">☰</span>
+      <span class="nav-label">はじめに</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">1 〜 9</div>
+    <button class="nav-item" onclick="showPage('n1')">
+      <span class="nav-num">1</span>
+      <span class="nav-label">自主・言語・創始</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n2')">
+      <span class="nav-num">2</span>
+      <span class="nav-label">感受・協調・受容</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n3')">
+      <span class="nav-num">3</span>
+      <span class="nav-label">表現・創造・喜び</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n4')">
+      <span class="nav-num">4</span>
+      <span class="nav-label">安定・構築・誠実</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n5')">
+      <span class="nav-num">5</span>
+      <span class="nav-label">自由・変化・冒険</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n6')">
+      <span class="nav-num">6</span>
+      <span class="nav-label">愛・責任・調和</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n7')">
+      <span class="nav-num">7</span>
+      <span class="nav-label">探求・内省・知恵</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n8')">
+      <span class="nav-num">8</span>
+      <span class="nav-label">力・豊かさ・実現</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n9')">
+      <span class="nav-num">9</span>
+      <span class="nav-label">完成・手放し・普遍</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Master Numbers</div>
+    <button class="nav-item" onclick="showPage('n11')">
+      <span class="nav-num" style="font-size:13px">11</span>
+      <span class="nav-label">直感・啓示・橋渡し</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n22')">
+      <span class="nav-num" style="font-size:13px">22</span>
+      <span class="nav-label">建設・ビジョン・現実化</span>
+    </button>
+    <button class="nav-item" onclick="showPage('n33')">
+      <span class="nav-num" style="font-size:13px">33</span>
+      <span class="nav-label">奉仕・慈愛・高次表現</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Home -->
+  <div class="page active" id="page-home">
+    <div class="home-header">
+      <h1>数秘辞書</h1>
+      <p>
+        カバラ数秘をベースにした、鑑定のための読み解き手引き。<br>
+        各数字の本来の力、眠っている可能性、影の面、<br>
+        そして自立へ向かう問いを収録しています。
+      </p>
+    </div>
+    <div class="home-grid">
+      <div class="home-card" onclick="showPage('n1')">
+        <div class="home-card-num">1</div>
+        <div class="home-card-title">自主・言語・創始</div>
+        <div class="home-card-sub">自分の意志で道を切り拓く力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n2')">
+        <div class="home-card-num">2</div>
+        <div class="home-card-title">感受・協調・受容</div>
+        <div class="home-card-sub">他者と深くつながる感性の力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n3')">
+        <div class="home-card-num">3</div>
+        <div class="home-card-title">表現・創造・喜び</div>
+        <div class="home-card-sub">生きることを祝う創造の力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n4')">
+        <div class="home-card-num">4</div>
+        <div class="home-card-title">安定・構築・誠実</div>
+        <div class="home-card-sub">地に足をつけ積み上げる力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n5')">
+        <div class="home-card-num">5</div>
+        <div class="home-card-title">自由・変化・冒険</div>
+        <div class="home-card-sub">変化を通じて本質を掴む力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n6')">
+        <div class="home-card-num">6</div>
+        <div class="home-card-title">愛・責任・調和</div>
+        <div class="home-card-sub">愛することで世界を整える力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n7')">
+        <div class="home-card-num">7</div>
+        <div class="home-card-title">探求・内省・知恵</div>
+        <div class="home-card-sub">深く問い続けることで得る知恵</div>
+      </div>
+      <div class="home-card" onclick="showPage('n8')">
+        <div class="home-card-num">8</div>
+        <div class="home-card-title">力・豊かさ・実現</div>
+        <div class="home-card-sub">内なる力で現実を動かす力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n9')">
+        <div class="home-card-num">9</div>
+        <div class="home-card-title">完成・手放し・普遍</div>
+        <div class="home-card-sub">すべてを受け入れ解放する力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n11')">
+        <div class="home-card-num" style="font-size:28px">11</div>
+        <div class="home-card-title">直感・啓示・橋渡し</div>
+        <div class="home-card-sub">見えないものを見る感受性</div>
+      </div>
+      <div class="home-card" onclick="showPage('n22')">
+        <div class="home-card-num" style="font-size:28px">22</div>
+        <div class="home-card-title">建設・ビジョン・現実化</div>
+        <div class="home-card-sub">大きな夢を形にする建設力</div>
+      </div>
+      <div class="home-card" onclick="showPage('n33')">
+        <div class="home-card-num" style="font-size:28px">33</div>
+        <div class="home-card-title">奉仕・慈愛・高次表現</div>
+        <div class="home-card-sub">愛を体現して世界に捧げる力</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 1 -->
+  <div class="page" id="page-n1">
+    <div class="page-header">
+      <div class="big-number">1</div>
+      <div class="header-text">
+        <h2>自主・言語・創始</h2>
+        <div class="header-essence">The Leader — 始まりの力、自己の意志</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">自主性</span><span class="tag">積極性</span><span class="tag">言語力</span>
+        <span class="tag">先駆性</span><span class="tag">独立心</span><span class="tag">創始力</span>
+      </div>
+      <div class="section-body">
+        <p>カバラにおける「1」は、ケテル（王冠）に対応する始まりの数。すべての数の源であり、宇宙が最初に発した「意志」そのもの。この力を持つ人は、自ら道を切り拓く力と、言葉で世界を動かす力を本来持っている。</p>
+        <p>「1」の本質は「私はここにいる」という宣言。自分の考えを言葉にし、行動に変換する力が眠っている。先を見る目と、最初の一歩を踏み出す勇気は、この数の最大の贈りもの。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「1」が眠っているとき、人は誰かの後ろに立ち続ける。自分の意見を持っていても「言わなくていい」「どうせ変わらない」と飲み込む。リーダーシップの才があるのに、誰かに従うことで安心しようとする。</p>
+        <p>言語力が眠っているとき、本当に伝えたいことを言葉にできず、もどかしさや孤独感として現れることがある。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>支配的になる、または逆に誰かへの依存が強くなる。「自分がやらなければ」という強迫と「どうせ自分には無理」という無力感が同居する。承認欲求が強くなり、認められないと自分の存在を疑う。孤独を嫌うのに孤立しやすい。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">この人生で「自分の意志で生きる」ことを学ぶ。他者の期待ではなく、自分の内側の声に従う練習をし続ける人生。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">社会や他者に対して「自分の言葉と行動で先頭に立つ」ことが使命。言語化・発信・独立した何かを作ることが鍵。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">初対面では自信家・リーダータイプに見える。しかし内側はその自信を常に問い直している。外向きの強さと内側の葛藤のギャップがある。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが本当は誰にも言えずにいる「自分の意見」は何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">誰かの承認がなくても「これをやりたい」と思えることは何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが一番最初に動いてみたいことは、何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">「自分がリーダーになる」と想像したとき、何を感じますか？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 2 -->
+  <div class="page" id="page-n2">
+    <div class="page-header">
+      <div class="big-number">2</div>
+      <div class="header-text">
+        <h2>感受・協調・受容</h2>
+        <div class="header-essence">The Mediator — 深くつながる感性の力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">感受性</span><span class="tag">共感力</span><span class="tag">協調性</span>
+        <span class="tag">直感</span><span class="tag">忍耐</span><span class="tag">調停力</span>
+      </div>
+      <div class="section-body">
+        <p>「2」はカバラの陰の原理。一つのものを二つにわけ、関係性を生む数。この力を持つ人は、場の空気を読む力、他者の感情を察する力が卓越している。対立するものの間に立ち、橋をかけることができる。</p>
+        <p>深い共感力と直感は「2」の最大の才能。言葉にならない相手の本音を受け取り、それをそっと言語化できる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「2」が眠っているとき、その感受性が「傷つきやすさ」や「気にしすぎ」として現れる。本来は深く受け取る力が、自分を守るために鈍らせてある状態。自分の直感を信じず、常に他者の意見を優先する。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>誰かに必要とされることで自分の存在を確認する。「嫌われたくない」という恐れが行動の軸になる。自分の意見を持つことへの罪悪感。相手の感情に振り回され、自分がわからなくなる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「自分の感情も大切にする」ことを学ぶ人生。他者への愛を、まず自分に向けることが課題。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">対話・調停・サポートの仕事が向く。誰かと一緒に何かを作り上げることで力を発揮する。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">穏やか・聞き上手・優しいという第一印象。しかし内側では強い感情の波を持っていることが多い。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「我慢している」と気づいていること、何がありますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">誰かに「NO」と言えたとき、どんな気持ちになると思いますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたの直感が「これだ」と言っていることは何ですか？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 3 -->
+  <div class="page" id="page-n3">
+    <div class="page-header">
+      <div class="big-number">3</div>
+      <div class="header-text">
+        <h2>表現・創造・喜び</h2>
+        <div class="header-essence">The Creator — 生きることを祝う創造の力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">創造力</span><span class="tag">表現力</span><span class="tag">ひらめき</span>
+        <span class="tag">楽観性</span><span class="tag">コミュニケーション</span><span class="tag">喜びの発信</span>
+      </div>
+      <div class="section-body">
+        <p>「3」はカバラのビナー（理解）の創造的側面。1と2が合わさって生まれた「産物」の数。何もないところから何かを作り出す力、そして自分の内側にあるものを外に表現する力を持つ。</p>
+        <p>「3」の本質は喜び。存在することを楽しむ力、言葉・アート・音楽・笑いなどあらゆる形で自分を表現することが、この数の生きる道。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「3」が眠っているとき、「どうせ自分には才能がない」という思い込みで表現することを止める。アイデアは湧くのに行動に移せない。人目を気にして「変だと思われる」恐れから創造性を封じ込める。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>散漫になり何も完成しない。表面的な明るさで本音を隠す。承認されないと表現をやめてしまう。「楽しいふり」をしながら内側では虚しさを抱えている。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「自分を表現すること」が人生のテーマ。完璧じゃなくても出す、受け取られなくても表現し続けることを学ぶ。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">創造・発信・教える・エンターテインメントの領域で力を発揮する。人に喜びを伝えることが使命。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">明るく社交的に見える。場を盛り上げる役割を担いやすい。しかし一人になると孤独を感じることも。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">子どものころ、夢中になって作っていたものは何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">誰にも見せなくていいなら、今すぐやってみたいことは？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">「うまくやる」ことより「楽しむ」ことを選べたとしたら？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 4 -->
+  <div class="page" id="page-n4">
+    <div class="page-header">
+      <div class="big-number">4</div>
+      <div class="header-text">
+        <h2>安定・構築・誠実</h2>
+        <div class="header-essence">The Builder — 地に足をつけ積み上げる力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">安定性</span><span class="tag">忍耐力</span><span class="tag">誠実さ</span>
+        <span class="tag">構築力</span><span class="tag">現実性</span><span class="tag">継続力</span>
+      </div>
+      <div class="section-body">
+        <p>「4」は四方位・四元素を象徴する地の数。基盤を作り、秩序をもたらし、積み上げる力。カバラではへセド（慈悲）の構造的側面に対応する。この人は一歩一歩確実に進む力と、「やると言ったらやる」誠実さを本来持つ。</p>
+        <p>「4」の本質は信頼。約束を守り、コツコツと積み上げることで、揺るぎない何かを築く。その堅実さは周囲の安心感の源になる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「4」が眠っているとき、柔軟性を失い「こうあるべき」という固定観念に縛られる。変化を恐れ、慣れた場所にしがみつく。本来は土台を作る力があるのに、それを発揮する場がなく停滞感を感じる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>頑固になり変化を拒絶する。「安全」のために自分の可能性を狭める。ルール・常識への過度な依存。完璧主義が邪魔をして何も始められない。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「自分という土台を作る」人生。変化の中でも揺れない自己軸を育てることが課題。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">組織・仕組み・物事の基盤を作ることに才能がある。管理・運営・職人的な仕事で力を発揮。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">真面目・信頼できる・堅実という印象。しかし内側では変化を求めていることも。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「本当は変えたい」と思っているのに変えられていないことは？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">「安全」を手放したとき、何が始まると思いますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが積み上げてきたものの中で、本当に誇りに思えるものは？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 5 -->
+  <div class="page" id="page-n5">
+    <div class="page-header">
+      <div class="big-number">5</div>
+      <div class="header-text">
+        <h2>自由・変化・冒険</h2>
+        <div class="header-essence">The Explorer — 変化を通じて本質を掴む力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">自由</span><span class="tag">適応力</span><span class="tag">冒険心</span>
+        <span class="tag">影響力</span><span class="tag">多才</span><span class="tag">感覚の鋭さ</span>
+      </div>
+      <div class="section-body">
+        <p>「5」はカバラの中心、五感・人体の五肢を象徴する。変化と多様性の数であり、どんな状況にも適応できる柔軟な力を持つ。この数の本質は「経験を通じて学ぶ」こと。人生そのものを実験場として生きる。</p>
+        <p>「5」の最大の才能は影響力。多くの人・場所・文化に触れることで視野が広がり、その多様な経験が人を動かす言葉や行動に変わる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「5」が眠っているとき、変化を恐れてひとつの場所・関係・役割にしがみつく。本来の自由への欲求を抑えて「普通」の枠に収まろうとする。その結果、閉塞感・焦燥感・何かへの渇望として表れる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>刺激への依存（SNS・快楽・人間関係）。飽き性で何も完成しない。自由を求めるあまり責任から逃げる。常に新しいものを求め、今あるものの価値に気づけない。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「自由とは何か」を身をもって知る人生。逃げる自由ではなく、自分を生きる自由を手に入れることが課題。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">人や情報をつなぐ役割。旅・販売・メディア・多様な人との仕事で才能が開く。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">軽やか・面白い・何でも知ってそうという印象。深さを持ちながら表面は軽く見える。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">「自由」と聞いて、真っ先に何を思い浮かべますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">今、あなたを縛っていると感じているものは何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">変化を楽しんでいるときのあなたは、どんな顔をしていますか？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 6 -->
+  <div class="page" id="page-n6">
+    <div class="page-header">
+      <div class="big-number">6</div>
+      <div class="header-text">
+        <h2>愛・責任・調和</h2>
+        <div class="header-essence">The Nurturer — 愛することで世界を整える力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">愛情</span><span class="tag">責任感</span><span class="tag">調和</span>
+        <span class="tag">美意識</span><span class="tag">奉仕</span><span class="tag">癒しの力</span>
+      </div>
+      <div class="section-body">
+        <p>「6」は愛・家庭・美・責任の数。カバラではティファレト（美）に対応し、すべての中心で調和をもたらす。この人は本質的に「場を整える力」を持っている。関係性を美しく保ち、誰かの安心の拠り所になれる。</p>
+        <p>「6」の本質は、条件のない愛。自分が整っているとき、その愛は自然に流れ出し、周囲を癒す。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「6」が眠っているとき、愛情が「コントロール」に変わる。「私がいないとだめ」という思いで関係に執着する。自分を犠牲にして他者のためになることで、無意識に感謝や依存を求める。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>過干渉・心配のしすぎ・相手への期待が重くなる。「こんなにしてあげているのに」という不満。自分の欲求を後回しにしすぎて枯渇する。関係性への依存、理想の家族・パートナー像への固執。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「自分を愛すること」から始める人生。他者への愛は、自己愛の上に初めて健全に咲く。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">教育・医療・カウンセリング・美・家庭に関わる仕事で力を発揮。場を整えることが天職。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">温かい・頼りになる・しっかりしているという印象。しかし「頼っていいですか」と言えずにいる。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「自分のために」最後にしたことは何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">誰かの役に立たなくても、あなたはここにいていいと思えますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが本当に「整えたい」と思っているのは、何ですか？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 7 -->
+  <div class="page" id="page-n7">
+    <div class="page-header">
+      <div class="big-number">7</div>
+      <div class="header-text">
+        <h2>探求・内省・知恵</h2>
+        <div class="header-essence">The Seeker — 深く問い続けることで得る知恵</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">内省力</span><span class="tag">直感</span><span class="tag">分析力</span>
+        <span class="tag">精神性</span><span class="tag">探求心</span><span class="tag">洞察</span>
+      </div>
+      <div class="section-body">
+        <p>「7」は霊的な完成の数。カバラではネツァク（勝利・感情）の知的側面。表面ではなく本質を見抜く力、見えないものを感じ取る力を持つ。この数の本質は「なぜ？」という問いを手放さないこと。</p>
+        <p>「7」は孤独を必要とする数。一人の時間の中でこそ、深い洞察と知恵が育まれる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「7」が眠っているとき、考えすぎて行動できない。「信用できない」という不信感が人間関係の壁になる。内省が自己批判に変わり、自分を追い詰める。本来持つ知恵や洞察を「たいしたことない」と過小評価する。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>孤立することへの依存（人が怖い）。完璧な答えが出るまで動けない。知識の蓄積だけで満足し、アウトプットしない。秘密主義・不信・皮肉が強くなる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「信じること」を学ぶ人生。自分の直感を信頼し、人とのつながりに心を開いていく過程。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">研究・哲学・スピリチュアル・心理・専門職で力を発揮。深く一つのことを探求することが使命。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">クール・謎めいている・賢そうという印象。感情をなかなか出さない。近づきにくく見えることも。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「答えが出たら動こう」と待ち続けていることは何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたの直感が「これだ」と言ったのに無視したことはありますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「信じてみたい」と思っている人や何かは？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 8 -->
+  <div class="page" id="page-n8">
+    <div class="page-header">
+      <div class="big-number">8</div>
+      <div class="header-text">
+        <h2>力・豊かさ・実現</h2>
+        <div class="header-essence">The Achiever — 内なる力で現実を動かす力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">実行力</span><span class="tag">リーダーシップ</span><span class="tag">豊かさ</span>
+        <span class="tag">現実化力</span><span class="tag">判断力</span><span class="tag">強さ</span>
+      </div>
+      <div class="section-body">
+        <p>「8」は無限大∞のように、精神と物質の循環を象徴する。カバラではホド（栄光）に対応。この数は、内側の意図を現実に変換する力を持つ。権力でも支配でもなく、「真の力」とは自分の内側から生まれるという本質を持つ。</p>
+        <p>「8」の本質はバランス。与えることと受け取ること、精神と物質、どちらかに偏らず循環させることで豊かさが生まれる。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「8」が眠っているとき、力を恐れて引っ込める。「お金は汚い」「欲を持つのは悪いこと」という思い込みで豊かさを拒否する。強く見せようとするほど、内側では弱さを隠している。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>権力・お金・地位への執着。コントロールを手放せない。弱さを見せることへの恐れ。逆に、他者の力に依存して自分の力を使わない。被害者意識と支配欲が交互に出る。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「真の豊かさとは何か」を問い続ける人生。物質的成功と精神的充足の両方を統合することが課題。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">ビジネス・経営・金融・指導者的な役割で才能を発揮。大きなものを動かす力が使命に直結する。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">自信ありそう・デキる人という印象。しかし内側では「認められたい」「失敗が怖い」を抱えている。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">「豊かになること」に対して、どんな感情がありますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「力を発揮していい」と感じるのはどんな場面ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたにとって「弱さを見せる」とはどういうことですか？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 9 -->
+  <div class="page" id="page-n9">
+    <div class="page-header">
+      <div class="big-number">9</div>
+      <div class="header-text">
+        <h2>完成・手放し・普遍</h2>
+        <div class="header-essence">The Sage — すべてを受け入れ解放する力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">普遍的愛</span><span class="tag">手放す力</span><span class="tag">知恵</span>
+        <span class="tag">完成</span><span class="tag">奉仕</span><span class="tag">包容力</span>
+      </div>
+      <div class="section-body">
+        <p>「9」はすべての数を内包する完成の数。カバラではイェソド（基盤）の完成形に対応。この数は「個」を超えて「全体」に奉仕する力を持つ。執着を手放すことで、より大きな流れに乗ることができる。</p>
+        <p>「9」の本質は慈悲と解放。傷ついた経験さえも知恵に変え、人類への愛として表現できる力がある。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>「9」が眠っているとき、過去の痛みを手放せず繰り返す。「また傷つく」という予防線が人との深いつながりを妨げる。犠牲者の役割にとどまり、自分の大きな可能性を使わない。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>自己犠牲・殉教者的な生き方。「わかってもらえない」という孤独感への依存。感情の波が激しく、理想と現実のギャップに苦しむ。執着と手放しを繰り返す。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">運命数・使命数・仮面数での読み方</div>
+      <div class="aspects">
+        <div class="aspect-card">
+          <div class="aspect-label">運命数</div>
+          <div class="aspect-body">「手放すことで得る」人生。執着を解くたびに新しいステージが開く。終わりは常に始まりでもある。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">使命数</div>
+          <div class="aspect-body">芸術・人道的活動・教育・精神的なリーダーシップ。人類全体に貢献することが使命の本質。</div>
+        </div>
+        <div class="aspect-card">
+          <div class="aspect-label">仮面数</div>
+          <div class="aspect-body">深みがある・包容力があると見られる。しかし本人は「誰も自分のことを本当にはわからない」と感じることが多い。</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">今もまだ手放せていない「過去の何か」がありますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「もうこれで十分だ」と感じるのはどんなときですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">傷ついた経験が、今の誰かの役に立てるとしたら？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 11 -->
+  <div class="page" id="page-n11">
+    <div class="page-header">
+      <div class="big-number" style="font-size:72px">11</div>
+      <div class="header-text">
+        <h2>直感・啓示・橋渡し</h2>
+        <div class="header-essence">Master Number — 見えないものを見る感受性</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">高い直感</span><span class="tag">霊感</span><span class="tag">啓発力</span>
+        <span class="tag">感受性の極み</span><span class="tag">インスピレーション</span><span class="tag">橋渡し</span>
+      </div>
+      <div class="section-body">
+        <p>「11」は「1」が二つ並ぶマスターナンバー。見えない世界と見える世界をつなぐ「橋」の役割を持つ。常人を超えた直感と感受性があり、時代のインスピレーションを受け取り人々に伝える力がある。</p>
+        <p>「11」の本質は「光を運ぶ者」。まず自分が光を受け取り、それを世界に届ける。その感受性の高さは、才能であると同時に、扱い方を学ぶ必要がある。</p>
+        <p>2として生きている段階（まだマスターナンバーの使命を担えていない段階）では、2の特性が強く出る。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>感受性が強すぎて日常生活に疲弊する。「普通じゃない」という感覚を恥じ、感性を隠す。直感を信じず、論理で上書きしようとする。人の痛みを拾いすぎて自分が消耗する。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>不安・神経質・感情の不安定さへの依存。「特別でなければ」というプレッシャー。逆に「自分は特別だ」という孤立した優越感。承認されなければ自信が持てない。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたの「なんとなくそう感じる」は、どれだけ当たっていますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「変すぎる」と封印していることは何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたを通して、誰かに届けたいメッセージは何ですか？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 22 -->
+  <div class="page" id="page-n22">
+    <div class="page-header">
+      <div class="big-number" style="font-size:72px">22</div>
+      <div class="header-text">
+        <h2>建設・ビジョン・現実化</h2>
+        <div class="header-essence">Master Number — 大きな夢を形にする建設力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">大きなビジョン</span><span class="tag">現実化力</span><span class="tag">組織力</span>
+        <span class="tag">精神と物質の統合</span><span class="tag">人類への貢献</span>
+      </div>
+      <div class="section-body">
+        <p>「22」はマスタービルダー。「11」の啓示を受け取り、「4」の構築力で現実に落とし込む力。個人の夢ではなく、多くの人に影響を与える大きな何かを作ることが使命。</p>
+        <p>「22」の本質は「夢を地に足をつけて実現する」こと。スケールの大きなビジョンを、一歩一歩の現実的な行動に変換できる。4として生きている段階では、4の特性が強く出る。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>夢が大きすぎて最初の一歩が踏み出せない。「自分にそんな資格はない」という思いで使命から逃げる。完璧主義が邪魔をして、何も始まらない。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>全か無かの思考。プレッシャーに押しつぶされる。コントロール欲が強くなる。理想のために現実の人間関係を犠牲にする。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「いつかやりたい」と思い続けていることは何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">今すぐできる、その夢への最初の小さな一歩は何ですか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが作りたい「世界」はどんな世界ですか？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number 33 -->
+  <div class="page" id="page-n33">
+    <div class="page-header">
+      <div class="big-number" style="font-size:72px">33</div>
+      <div class="header-text">
+        <h2>奉仕・慈愛・高次表現</h2>
+        <div class="header-essence">Master Number — 愛を体現して世界に捧げる力</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">本来の力</div>
+      <div class="power-tags">
+        <span class="tag">無条件の愛</span><span class="tag">高次の創造</span><span class="tag">癒し</span>
+        <span class="tag">教師・導師</span><span class="tag">自己犠牲ではない奉仕</span>
+      </div>
+      <div class="section-body">
+        <p>「33」はマスターティーチャー。「11」の直感、「22」の建設力を統合し、愛そのものを体現する数。この力は、理論ではなく「在り方」で人を変える。教えるのではなく、存在することで人が自然と動き出す。</p>
+        <p>「33」の本質は完全な愛。しかしこれは自己犠牲とは異なる。自分が満たされていることが前提。6として生きている段階では、6の特性が強く出る。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">眠っている可能性</div>
+      <div class="section-body">
+        <p>自分を犠牲にすることが「愛」だと思い込む。責任の範囲が広くなりすぎて燃え尽きる。「自分がいなければ」という重荷を自ら背負う。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">影の面 — 依存として現れるとき</div>
+      <div class="shadow-box">
+        <p>殉教者的な自己犠牲への依存。「愛しているから我慢する」という歪んだ愛の形。感情的になりすぎて判断力が曇る。自分の内側を満たすことへの罪悪感。</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">自立へ向かう問い</div>
+      <div class="questions">
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたが「自分のため」にしていることは、何がありますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">「愛する」と「犠牲にする」の違いを、あなたはどう感じますか？</div></div>
+        <div class="question-item"><div class="q-mark">問</div><div class="q-text">あなたの存在そのものが、誰かに何かを届けているとしたら、それは何ですか？</div></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<button class="mobile-nav-toggle" id="navToggle" onclick="toggleNav()">☰</button>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  
+  // Find matching nav item
+  document.querySelectorAll('.nav-item').forEach(item => {
+    if (item.getAttribute('onclick') === `showPage('${id}')`) {
+      item.classList.add('active');
+    }
+  });
+
+  document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleNav() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+</script>
+</body>
+</html>
